@@ -60,7 +60,7 @@ https://zeit.co/blog/new-static-deployments?utm_source=twitter&utm_medium=social
 ## Netlify
 
 Copy the file `_redirects` to the `dist` folder.
-This will allow proper client-side routing.
+This will allow proper client-side routing. _(I could not make it work yet.)_
 
 From the project root folder:
 ```
@@ -68,4 +68,5 @@ netlify deploy
 ```
 
 References:  
-https://www.netlify.com/docs/redirects/#history-pushstate-and-single-page-apps
+https://www.netlify.com/docs/redirects/#history-pushstate-and-single-page-apps  
+https://www.netlify.com/docs/redirects/#handling-hostnames-and-protocols-differently

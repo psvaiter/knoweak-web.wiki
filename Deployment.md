@@ -58,8 +58,9 @@ In order to do that, run the following command from the `dist` folder.
 There you go the new version in https://knoweak-web.now.sh without downtime.
 
 References:  
+https://zeit.co/docs/getting-started/deployment#static-deployment  
 https://github.com/zeit/serve-handler#rewrites-array  
-https://zeit.co/blog/new-static-deployments?utm_source=twitter&utm_medium=social&utm_campaign=blog_new_now_statics&utm_content=long_post
+[Blog post: New Static Deployments](https://zeit.co/blog/new-static-deployments?utm_source=twitter&utm_medium=social&utm_campaign=blog_new_now_statics&utm_content=long_post)
 
 ## Netlify
 

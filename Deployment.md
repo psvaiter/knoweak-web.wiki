@@ -7,7 +7,9 @@ It was tested and is available in the following platforms.
 | [Now](https://zeit.co/now) | https://knoweak-web.now.sh |
 | [Netlify](https://www.netlify.com/) | https://knoweak-web.netlify.com |
 
-> The chosen domains are already in use and only allowed user (i.e. me) may publish to them.
+> The chosen domains are already in use and only allowed users (i.e. me) may publish to them.
+
+## Before you begin
 
 Before executing the instructions for any of the targets below, you'll need to build the app.
 This will produce a `dist` folder with the artifacts to be deployed.
@@ -16,6 +18,8 @@ From the project root folder:
 ```
 > npm run build
 ```
+
+You'll also see some instructions related to rewriting URLs. This is required for Single Page Applications perform client-side routing. As said in [Angular official documentation](https://angular.io/guide/deployment#server-configuration), _"There is no single configuration that works for every server"_.
 
 ## Surge
 
@@ -70,3 +74,17 @@ netlify deploy
 References:  
 https://www.netlify.com/docs/redirects/#history-pushstate-and-single-page-apps  
 https://www.netlify.com/docs/redirects/#handling-hostnames-and-protocols-differently
+
+## Apache
+
+Create a .htaccess file with the following rules.
+```
+RewriteEngine On  
+# If an existing asset or directory is requested go to it as it is
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -f [OR]  
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -d  
+RewriteRule ^ - [L]
+
+# If the requested resource doesn't exist, use index.html
+RewriteRule ^ /index.html 
+```
